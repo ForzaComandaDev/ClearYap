@@ -1,0 +1,33 @@
+# ClearYap - Dependencias de procesamiento de audio 100% local
+# Recomendado: Python 3.10 o 3.11 (deepfilterlib provee ruedas precompiladas para Windows hasta 3.11)
+#
+# Instalacion con aceleracion GPU NVIDIA (CUDA 12.1):
+#   pip install -r requirements.txt
+#
+# Si solo deseas usar CPU (descarga mas ligera), instala torch y torchaudio desde PyPI CPU
+# antes de instalar el resto:
+#   pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+# IA para eliminacion de ruido de fondo (DeepFilterNet3)
+torch==2.5.1+cu121
+torchaudio==2.5.1+cu121
+deepfilternet==0.5.6
+
+# Procesamiento DSP, ecualizacion y masterizacion de estudio (Spotify Pedalboard)
+pedalboard>=0.9.16
+
+# Manejo de audio y calculo numerico (deepfilternet 0.5.6 requiere numpy < 2.0)
+numpy>=1.24.0,<2.0.0
+soundfile>=0.12.1,<0.13.0
+packaging>=23.0,<24.0
+
+# Decodificacion autonoma de MP3 / M4A / AAC sin requerir ffmpeg global en el sistema
+imageio-ffmpeg>=0.5.1
+
+# Interfaz grafica web local
+gradio>=5.0.0
+
+# Empaquetado como ejecutable independiente de Windows (.exe)
+pyinstaller>=6.0.0
