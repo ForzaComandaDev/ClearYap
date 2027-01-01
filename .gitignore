@@ -1,0 +1,24 @@
+# Python environments & caches
+venv/
+.venv/
+.python311/
+__pycache__/
+*.py[cod]
+*$py.class
+.pip-cache/
+.tmp/
+
+# PyInstaller build artifacts (large CUDA/PyTorch binaries)
+build/
+dist/
+
+# Downloaded model weights & local runtime outputs
+models/
+outputs/
+logs/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
