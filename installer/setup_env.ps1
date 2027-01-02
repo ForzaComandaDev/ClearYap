@@ -14,7 +14,12 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+$logDir = Join-Path $InstallDir "logs"
+New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+try { Start-Transcript -Path (Join-Path $logDir "install.log") -Force | Out-Null } catch {}
 
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host "  ClearYap v1.0.1 Setup - Configuring Local Audio Engine" -ForegroundColor Cyan
@@ -112,4 +117,5 @@ catch {
 }
 finally {
     Remove-Item -Path $tmpDir -Recurse -Force -ErrorAction SilentlyContinue
+    try { Stop-Transcript | Out-Null } catch {}
 }
