@@ -1,18 +1,19 @@
-# Python environments & caches
+# Python & virtual environments
 venv/
 .venv/
 .python311/
 __pycache__/
 *.py[cod]
-*$py.class
-.pip-cache/
-.tmp/
+.setup_tmp/
+.app_profile/
 
-# PyInstaller build artifacts (large CUDA/PyTorch binaries)
+# Installer & build outputs
 build/
 dist/
+dist_installer/
+installer/ClearYap.exe
 
-# Downloaded model weights & local runtime outputs
+# Local runtime models, outputs & logs
 models/
 outputs/
 logs/
