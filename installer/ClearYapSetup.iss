@@ -67,9 +67,9 @@ Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; IconFilen
 
 [Run]
 Filename: "powershell.exe"; \
-  Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\installer\setup_env.ps1"" -InstallDir ""{app}"" -Mode {code:GetSelectedEngineMode}"; \
-  StatusMsg: "Installing Python 3.11 & ClearYap AI Audio Engine (please wait)..."; \
-  Flags: waituntilterminated
+  Parameters: "-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File ""{app}\installer\setup_env.ps1"" -InstallDir ""{app}"" -Mode {code:GetSelectedEngineMode}"; \
+  StatusMsg: "Installing Python 3.11 & ClearYap AI Audio Engine in the background (please wait)..."; \
+  Flags: waituntilterminated runhidden
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
 [UninstallDelete]
