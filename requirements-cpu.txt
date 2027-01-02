@@ -1,0 +1,14 @@
+# ClearYap v1.0.1 - Universal CPU Dependencies
+# Lightweight build (~220 MB) compatible with any 64-bit Windows PC without NVIDIA GPU
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+torch==2.5.1+cpu
+torchaudio==2.5.1+cpu
+deepfilternet==0.5.6
+pedalboard>=0.9.16
+numpy>=1.24.0,<2.0.0
+soundfile>=0.12.1,<0.13.0
+packaging>=23.0,<24.0
+imageio-ffmpeg>=0.5.1
+gradio>=5.0.0
