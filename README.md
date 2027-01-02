@@ -86,7 +86,7 @@ C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe /
 Official SHA-256 checksums are published in [`SHA256SUMS.txt`](SHA256SUMS.txt) and attached to every GitHub Release.
 
 ```text
-3415af18d7fdf64ccf5ad97a898ee0e018b9298dae319596e106abdeb53a484b  ClearYap-Setup-v1.0.1.exe
+c00d7cbfea3abc42f3abf1b15a77b2912f61185f694ffc0327adbb09c2692e78  ClearYap-Setup-v1.0.1.exe
 ```
 
 ```powershell
