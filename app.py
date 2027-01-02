@@ -108,9 +108,9 @@ logger = logging.getLogger("clearyap.app")
 
 PRESETS = {
     "podcast": (True, 80, -3.0, 3.0, -18.0),
+    "singing": (True, 90, -2.5, 4.5, -22.0),
     "natural": (True, 65, -1.5, 1.5, -14.0),
     "noisy": (True, 110, -4.5, 4.0, -22.0),
-    "ai_only": (True, 20, 0.0, 0.0, 0.0),
 }
 
 
@@ -119,9 +119,13 @@ def apply_preset(preset_key: str) -> Tuple[bool, float, float, float, float, str
     ai_on, hp, mud, clarity, comp = PRESETS[preset_key]
     labels = {
         "podcast": "`C:\\ClearYap>` Preset cargado: **Podcast / Voz Clara** (ecualización y dinámica de estudio).",
+        "singing": (
+            "`C:\\ClearYap>` Preset cargado: **Voz Cantando** "
+            "(HPF 90 Hz, cuerpo limpio -2.5 dB @ 350 Hz, brillo vocal +4.5 dB @ 3.5 kHz, compresión -22 dB). "
+            "*Tip: si grabaste en cabina silenciosa, puedes desactivar IA para preservar aún más vibrato/aire natural.*"
+        ),
         "natural": "`C:\\ClearYap>` Preset cargado: **Voz Natural** (limpieza suave conservando el timbre original).",
         "noisy": "`C:\\ClearYap>` Preset cargado: **Ambiente Ruidoso** (corte de graves firme y mayor presencia vocal).",
-        "ai_only": "`C:\\ClearYap>` Preset cargado: **Solo Limpieza IA** (DeepFilterNet3 + limitador final -1.0 dB).",
     }
     return ai_on, hp, mud, clarity, comp, labels[preset_key]
 
@@ -776,7 +780,7 @@ def build_app() -> Tuple[gr.Blocks, gr.themes.Base, str]:
     device_badge = get_device_info()
 
     blocks_params = inspect.signature(gr.Blocks.__init__).parameters
-    blocks_kwargs = {"title": "ClearYap.exe — Estudio Local de Audio (Windows XP Edition)"}
+    blocks_kwargs = {"title": "ClearYap v1.0.1 — Estudio Local de Audio (Windows XP Edition)"}
     if "theme" in blocks_params:
         blocks_kwargs["theme"] = theme
     if "css" in blocks_params:
@@ -791,7 +795,7 @@ def build_app() -> Tuple[gr.Blocks, gr.themes.Base, str]:
                 <div class="xp-titlebar">
                     <div class="xp-title-left">
                         {XP_APP_ICON_SVG}
-                        <span class="xp-title-text">ClearYap.exe — Estudio Local de Limpieza y Masterización Vocal</span>
+                        <span class="xp-title-text">ClearYap.exe v1.0.1 — Estudio Local de Limpieza y Masterización Vocal</span>
                         <span class="xp-title-sub">100% LOCAL</span>
                     </div>
                     <div class="xp-win-controls" aria-hidden="true">
@@ -844,9 +848,9 @@ def build_app() -> Tuple[gr.Blocks, gr.themes.Base, str]:
 
                     with gr.Row(elem_classes=["xp-preset-row"]):
                         btn_podcast = gr.Button("🎙️ Podcast", size="sm")
+                        btn_singing = gr.Button("🎤 Cantando", size="sm")
                         btn_natural = gr.Button("🌿 Natural", size="sm")
                         btn_noisy = gr.Button("🔊 Ruido Alto", size="sm")
-                        btn_ai_only = gr.Button("🤖 Solo IA", size="sm")
 
                     gr.HTML(
                         '<div class="xp-subbar" style="margin-top: 12px;">'
@@ -960,16 +964,16 @@ def build_app() -> Tuple[gr.Blocks, gr.themes.Base, str]:
             fn=lambda: apply_preset("podcast"),
             outputs=[enable_ai, highpass_slider, mud_slider, clarity_slider, comp_slider, status_md],
         )
+        btn_singing.click(
+            fn=lambda: apply_preset("singing"),
+            outputs=[enable_ai, highpass_slider, mud_slider, clarity_slider, comp_slider, status_md],
+        )
         btn_natural.click(
             fn=lambda: apply_preset("natural"),
             outputs=[enable_ai, highpass_slider, mud_slider, clarity_slider, comp_slider, status_md],
         )
         btn_noisy.click(
             fn=lambda: apply_preset("noisy"),
-            outputs=[enable_ai, highpass_slider, mud_slider, clarity_slider, comp_slider, status_md],
-        )
-        btn_ai_only.click(
-            fn=lambda: apply_preset("ai_only"),
             outputs=[enable_ai, highpass_slider, mud_slider, clarity_slider, comp_slider, status_md],
         )
 
